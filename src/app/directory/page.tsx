@@ -3,6 +3,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { listCommunities, listStates } from "@/lib/queries";
 import { itemListJsonLd } from "@/lib/seo";
 import { plural } from "@/lib/format";
+import { getSiteUrl } from "@/lib/site-url";
 import { CARE_TYPES } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -30,7 +31,7 @@ export default async function DirectoryPage({
   const budgetMax = Number(first(params.budgetMax) || "");
   const verifiedOnly = first(params.verified) === "1";
 
-  const [communities, states] = await Promise.all([
+  const [communities, states, siteUrl] = await Promise.all([
     listCommunities({
       q: q || undefined,
       state: state || undefined,
@@ -41,11 +42,12 @@ export default async function DirectoryPage({
       verifiedOnly,
     }),
     listStates(),
+    getSiteUrl(),
   ]);
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-10">
-      <JsonLd data={itemListJsonLd("ClearCare Guide directory", communities)} />
+      <JsonLd data={itemListJsonLd("ClearCare Guide directory", communities, siteUrl)} />
       <h1 className="font-serif text-4xl text-slate">Senior living directory</h1>
       <p className="mt-2 max-w-2xl text-slate-soft">
         Filter verified communities by location, care type, monthly budget, and verified status. Contact

@@ -96,6 +96,13 @@ export async function POST(request: Request) {
       tier,
       communitySlug: communitySlug ?? "",
     },
+    subscription_data: {
+      metadata: {
+        orderId: String(orderId),
+        tier,
+        communitySlug: communitySlug ?? "",
+      },
+    },
   });
 
   await sql("update listing_orders set stripe_session_id = $2 where id = $1", [orderId, session.id]);

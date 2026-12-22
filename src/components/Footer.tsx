@@ -1,6 +1,10 @@
 import Link from "next/link";
+import { getSiteUrl } from "@/lib/site-url";
 
-export function Footer() {
+export async function Footer() {
+  const siteUrl = await getSiteUrl();
+  const host = siteUrl.replace(/^https?:\/\//, "");
+
   return (
     <footer className="mt-auto border-t border-line bg-paper">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-3">
@@ -10,6 +14,7 @@ export function Footer() {
             A faceless, commission-free directory for families comparing senior living, assisted living,
             memory care, and independent living. Contact communities directly.
           </p>
+          <p className="mt-3 text-sm text-slate-soft">{host}</p>
         </div>
         <div className="text-sm text-slate-soft">
           <p className="font-medium text-slate">Explore</p>
