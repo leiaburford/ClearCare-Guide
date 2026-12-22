@@ -70,8 +70,8 @@ export function CheckoutForm({
       <p className="text-sm text-slate-soft">{plan.summary}</p>
       {!stripeReady ? (
         <p className="rounded-xl bg-ivory px-3 py-2 text-sm text-slate-soft">
-          Preview checkout is on. Stripe keys are not configured yet, so this flow completes in sandbox
-          mode and still upgrades the listing.
+          Preview checkout is on. Stripe keys are not configured yet, so this flow saves an upgrade
+          request and does not apply a paid listing tier.
         </p>
       ) : null}
       <label className="block text-sm">
@@ -114,7 +114,7 @@ export function CheckoutForm({
           ? "Starting checkout…"
           : stripeReady
             ? `Continue to Stripe · $${plan.price}/mo`
-            : `Continue with preview checkout · $${plan.price}/mo`}
+            : `Save preview upgrade request · $${plan.price}/mo`}
       </button>
     </form>
   );

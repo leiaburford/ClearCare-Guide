@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getStripe } from "@/lib/billing";
-import { completeOrder } from "@/lib/listings";
+import { completePaidOrder } from "@/lib/listings";
 import { sql } from "@/lib/db";
 
 export async function POST(request: Request) {
@@ -25,14 +25,17 @@ export async function POST(request: Request) {
 
   if (event.type === "checkout.session.completed") {
     const session = event.data.object;
+    if (session.payment_status !== "paid") {
+      return NextResponse.json({ received: true });
+    }
     const orderId = Number(session.metadata?.orderId);
     if (Number.isFinite(orderId)) {
-      await completeOrder(orderId);
+      await completePaidOrder(orderId);
     } else if (session.id) {
       const rows = await sql<{ id: number }>("select id from listing_orders where stripe_session_id = $1", [
         session.id,
       ]);
-      if (rows[0]) await completeOrder(rows[0].id);
+      if (rows[0]) await completePaidOrder(rows[0].id);
     }
   }
 

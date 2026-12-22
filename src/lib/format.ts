@@ -49,7 +49,10 @@ export function formatTimestamp(value: string): string {
 }
 
 export function csvEscape(value: string | number | boolean | null | undefined): string {
-  const text = value == null ? "" : String(value);
+  let text = value == null ? "" : String(value);
+  if (/^[=+\-@\t\r]/.test(text)) {
+    text = `'${text}`;
+  }
   if (/[",\n]/.test(text)) {
     return `"${text.replace(/"/g, '""')}"`;
   }

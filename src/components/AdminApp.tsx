@@ -48,6 +48,10 @@ export function AdminApp({
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ token }),
     });
+    if (response.status === 429) {
+      setError("Too many sign-in attempts. Try again later.");
+      return;
+    }
     if (!response.ok) {
       setError("That admin token was not accepted.");
       return;
