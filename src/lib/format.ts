@@ -6,8 +6,23 @@ export function formatMoney(value: number): string {
   }).format(value);
 }
 
-export function formatPriceRange(min: number, max: number): string {
-  return `${formatMoney(min)}–${formatMoney(max)} / month`;
+export function formatPriceRange(min: number | null, max: number | null): string {
+  if (min == null && max == null) return "Contact for quote";
+  if (min != null && (max == null || max === min)) {
+    return `Starting at ${formatMoney(min)}/mo`;
+  }
+  if (min == null && max != null) {
+    return `Starting at ${formatMoney(max)}/mo`;
+  }
+  return `${formatMoney(min as number)}–${formatMoney(max as number)}/mo`;
+}
+
+export function parseOptionalPrice(value: string | null | undefined): number | null {
+  const trimmed = String(value ?? "").trim();
+  if (!trimmed) return null;
+  const number = Number(trimmed);
+  if (!Number.isFinite(number) || number <= 0) return null;
+  return Math.round(number);
 }
 
 export function slugify(value: string): string {

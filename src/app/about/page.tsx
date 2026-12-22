@@ -18,8 +18,9 @@ export default function AboutPage() {
           placement brokers. Communities can claim a listing and choose a self-serve visibility plan.
         </p>
         <p>
-          Current records are clearly labeled sample communities so the directory can be explored before
-          live inventory is added.
+          Listings include verified communities. When a community publishes monthly rates, those ranges
+          appear on the listing. When pricing is not published, the directory says to contact the
+          community for a quote.
         </p>
       </div>
     </main>

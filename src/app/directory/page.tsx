@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Senior living directory",
-  description: "Filter sample senior living communities by state, city, care type, budget, and verified status.",
+  description: "Filter senior living communities by state, city, care type, budget, and verified status.",
 };
 
 function first(value: string | string[] | undefined): string {
@@ -48,8 +48,8 @@ export default async function DirectoryPage({
       <JsonLd data={itemListJsonLd("ClearCare Guide directory", communities)} />
       <h1 className="font-serif text-4xl text-slate">Senior living directory</h1>
       <p className="mt-2 max-w-2xl text-slate-soft">
-        Filter clearly labeled sample communities by location, care type, monthly budget, and verified
-        status. Contact communities directly from each listing.
+        Filter verified communities by location, care type, monthly budget, and verified status. Contact
+        communities directly from each listing.
       </p>
 
       <form method="get" className="mt-6 grid gap-3 rounded-2xl border border-line bg-paper p-4 md:grid-cols-3">
@@ -106,7 +106,7 @@ export default async function DirectoryPage({
       </p>
       {communities.length === 0 ? (
         <div className="mt-4 rounded-2xl border border-line bg-paper p-6 text-slate-soft">
-          No sample communities match those filters. Try a broader budget, another care type, or turn off
+          No communities match those filters. Try a broader budget, another care type, or turn off
           verified-only.
         </div>
       ) : (

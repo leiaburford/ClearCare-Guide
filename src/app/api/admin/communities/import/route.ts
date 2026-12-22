@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { isAdminRequest } from "@/lib/auth";
 import { parseCsv, splitList } from "@/lib/csv";
 import { sql } from "@/lib/db";
-import { isSafeHttpUrl, slugify } from "@/lib/format";
+import { isSafeHttpUrl, parseOptionalPrice, slugify } from "@/lib/format";
 import { clip, isTrustedBrowserRequest } from "@/lib/request";
 
 const REQUIRED = [
@@ -60,8 +60,8 @@ export async function POST(request: Request) {
     const careTypes = splitList(record.care_types).slice(0, 8);
     const roomTypes = splitList(record.room_types).slice(0, 8);
     const amenities = splitList(record.amenities).slice(0, 16);
-    const priceMin = Number(record.price_min);
-    const priceMax = Number(record.price_max);
+    const priceMin = parseOptionalPrice(record.price_min);
+    const priceMax = parseOptionalPrice(record.price_max);
     const phone = clip(record.phone, 40);
     const website = clip(record.website, 200);
     const description = clip(record.description, 2000);
@@ -74,8 +74,6 @@ export async function POST(request: Request) {
       stateCode.length !== 2 ||
       !zip ||
       careTypes.length === 0 ||
-      !Number.isFinite(priceMin) ||
-      !Number.isFinite(priceMax) ||
       !isSafeHttpUrl(website)
     ) {
       continue;
@@ -119,8 +117,8 @@ export async function POST(request: Request) {
         zip,
         address,
         careTypes,
-        Math.round(priceMin),
-        Math.round(priceMax),
+        priceMin,
+        priceMax,
         roomTypes,
         amenities,
         phone,

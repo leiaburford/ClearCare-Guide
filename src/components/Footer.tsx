@@ -21,9 +21,9 @@ export function Footer() {
           </div>
         </div>
         <div className="text-sm text-slate-soft">
-          <p className="font-medium text-slate">Sample data notice</p>
+          <p className="font-medium text-slate">Pricing notice</p>
           <p className="mt-3 leading-6">
-            Current community records are clearly labeled samples with illustrative monthly ranges.
+            Some communities publish monthly ranges and others ask families to contact them for a quote.
             Confirm pricing, availability, and care details with each community.
           </p>
         </div>

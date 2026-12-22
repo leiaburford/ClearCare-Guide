@@ -6,9 +6,6 @@ export function CommunityCard({ community }: { community: Community }) {
   return (
     <article className="flex h-full flex-col rounded-2xl border border-line bg-paper p-5 shadow-sm">
       <div className="flex flex-wrap gap-2 text-xs">
-        {community.is_sample ? (
-          <span className="rounded-full bg-ivory px-2 py-1 text-slate-soft">Sample listing</span>
-        ) : null}
         {community.sponsor ? (
           <span className="rounded-full bg-teal px-2 py-1 text-white">City sponsor</span>
         ) : null}

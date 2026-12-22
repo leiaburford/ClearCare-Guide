@@ -1,5 +1,6 @@
 import { readdir, readFile } from "node:fs/promises";
 import pg from "pg";
+import { replaceSampleListings } from "./replace-sample-listings.mjs";
 
 const url = process.env.DATABASE_URL?.trim() ?? "";
 const files = (await readdir("migrations").catch(() => []))
@@ -30,6 +31,8 @@ try {
       throw error;
     }
   }
+  await replaceSampleListings((text, params = []) => client.query(text, params));
+  console.log("migrate: verified listings ready");
 } finally {
   await client.end();
 }

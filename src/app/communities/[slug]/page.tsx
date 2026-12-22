@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!community) return { title: "Community not found" };
   return {
     title: `${community.name} in ${community.city}, ${community.state_code}`,
-    description: `${community.name} sample listing with monthly prices ${formatPriceRange(community.price_min, community.price_max)}.`,
+    description: `${community.name} in ${community.city}, ${community.state_code}. ${formatPriceRange(community.price_min, community.price_max)}.`,
   };
 }
 
@@ -23,6 +23,9 @@ export default async function CommunityPage({ params }: { params: Promise<{ slug
   const community = await getCommunityBySlug(slug);
   if (!community) notFound();
   const website = isSafeHttpUrl(community.website) ? community.website : null;
+  const hasPublishedPrice = community.price_min != null || community.price_max != null;
+  const showRange =
+    community.price_min != null && community.price_max != null && community.price_max !== community.price_min;
 
   return (
     <main className="mx-auto grid max-w-6xl gap-8 px-4 py-10 lg:grid-cols-[1.3fr_0.7fr]">
@@ -34,9 +37,6 @@ export default async function CommunityPage({ params }: { params: Promise<{ slug
           <Link href={`/states/${community.state_slug}/${community.city_slug}`}>{community.city}</Link>
         </p>
         <div className="mt-3 flex flex-wrap gap-2 text-xs">
-          {community.is_sample ? (
-            <span className="rounded-full bg-ivory px-2 py-1 text-slate-soft">Sample listing</span>
-          ) : null}
           {community.verified ? <span className="rounded-full bg-teal/10 px-2 py-1 text-teal">Verified</span> : null}
           {community.featured ? <span className="rounded-full bg-gold/15 px-2 py-1 text-gold">Featured</span> : null}
           {community.sponsor ? <span className="rounded-full bg-teal px-2 py-1 text-white">City sponsor</span> : null}
@@ -51,19 +51,25 @@ export default async function CommunityPage({ params }: { params: Promise<{ slug
         <section className="mt-8 rounded-2xl border border-line bg-paper p-5">
           <h2 className="font-serif text-2xl text-slate">Pricing breakdown</h2>
           <p className="mt-2 text-sm text-slate-soft">
-            Illustrative monthly range for this sample listing: {formatPriceRange(community.price_min, community.price_max)}.
-            Confirm current rates, care fees, and availability with the community.
+            {formatPriceRange(community.price_min, community.price_max)}. Confirm current rates, care fees, and
+            availability with the community.
           </p>
-          <dl className="mt-4 grid gap-3 sm:grid-cols-2">
-            <div>
-              <dt className="text-sm text-slate-soft">Starting at</dt>
-              <dd className="font-medium text-slate">{formatMoney(community.price_min)}</dd>
-            </div>
-            <div>
-              <dt className="text-sm text-slate-soft">Upper sample range</dt>
-              <dd className="font-medium text-slate">{formatMoney(community.price_max)}</dd>
-            </div>
-          </dl>
+          {hasPublishedPrice ? (
+            <dl className="mt-4 grid gap-3 sm:grid-cols-2">
+              <div>
+                <dt className="text-sm text-slate-soft">Starting at</dt>
+                <dd className="font-medium text-slate">
+                  {formatMoney((community.price_min ?? community.price_max) as number)}
+                </dd>
+              </div>
+              {showRange ? (
+                <div>
+                  <dt className="text-sm text-slate-soft">Upper published range</dt>
+                  <dd className="font-medium text-slate">{formatMoney(community.price_max as number)}</dd>
+                </div>
+              ) : null}
+            </dl>
+          ) : null}
         </section>
 
         <section className="mt-6 grid gap-4 md:grid-cols-2">
@@ -75,24 +81,28 @@ export default async function CommunityPage({ params }: { params: Promise<{ slug
               ))}
             </ul>
           </div>
-          <div className="rounded-2xl border border-line bg-paper p-5">
-            <h2 className="font-serif text-xl text-slate">Room types</h2>
-            <ul className="mt-3 space-y-1 text-sm text-slate-soft">
-              {community.room_types.map((item) => (
+          {community.room_types.length > 0 ? (
+            <div className="rounded-2xl border border-line bg-paper p-5">
+              <h2 className="font-serif text-xl text-slate">Room types</h2>
+              <ul className="mt-3 space-y-1 text-sm text-slate-soft">
+                {community.room_types.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+        </section>
+
+        {community.amenities.length > 0 ? (
+          <section className="mt-6 rounded-2xl border border-line bg-paper p-5">
+            <h2 className="font-serif text-xl text-slate">Amenities</h2>
+            <ul className="mt-3 grid gap-2 text-sm text-slate-soft sm:grid-cols-2">
+              {community.amenities.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
-          </div>
-        </section>
-
-        <section className="mt-6 rounded-2xl border border-line bg-paper p-5">
-          <h2 className="font-serif text-xl text-slate">Amenities</h2>
-          <ul className="mt-3 grid gap-2 text-sm text-slate-soft sm:grid-cols-2">
-            {community.amenities.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </section>
+          </section>
+        ) : null}
 
         <section className="mt-6 rounded-2xl border border-line bg-paper p-5">
           <h2 className="font-serif text-xl text-slate">Contact the community directly</h2>

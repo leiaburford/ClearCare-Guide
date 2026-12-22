@@ -34,11 +34,11 @@ export async function listCommunities(filters: DirectoryFilters = {}): Promise<C
   }
   if (typeof filters.budgetMin === "number") {
     params.push(filters.budgetMin);
-    clauses.push(`price_max >= $${params.length}`);
+    clauses.push(`price_min is not null and coalesce(price_max, price_min) >= $${params.length}`);
   }
   if (typeof filters.budgetMax === "number") {
     params.push(filters.budgetMax);
-    clauses.push(`price_min <= $${params.length}`);
+    clauses.push(`price_min is not null and price_min <= $${params.length}`);
   }
   if (filters.verifiedOnly) {
     clauses.push("verified = true");
@@ -62,7 +62,7 @@ export async function getCommunityBySlug(slug: string): Promise<Community | null
 }
 
 export async function getFeaturedCommunities(limit = 6): Promise<Community[]> {
-  return sql<Community>(
+  const featured = await sql<Community>(
     `select ${COMMUNITY_COLUMNS}
      from communities
      where published = true and (featured = true or sponsor = true)
@@ -70,10 +70,19 @@ export async function getFeaturedCommunities(limit = 6): Promise<Community[]> {
      limit $1`,
     [limit],
   );
+  if (featured.length > 0) return featured;
+  return sql<Community>(
+    `select ${COMMUNITY_COLUMNS}
+     from communities
+     where published = true and verified = true
+     order by (price_min is null), name asc
+     limit $1`,
+    [limit],
+  );
 }
 
 export async function listStates(): Promise<
-  { state: string; state_code: string; state_slug: string; community_count: number; avg_min: number; avg_max: number }[]
+  { state: string; state_code: string; state_slug: string; community_count: number; avg_min: number | null; avg_max: number | null }[]
 > {
   return sql(
     `select state, state_code, state_slug,
@@ -93,8 +102,8 @@ export async function getStateSummary(stateSlug: string) {
     state_code: string;
     state_slug: string;
     community_count: number;
-    avg_min: number;
-    avg_max: number;
+    avg_min: number | null;
+    avg_max: number | null;
   }>(
     `select state, state_code, state_slug,
             count(*)::int as community_count,
@@ -113,8 +122,8 @@ export async function listCitiesForState(stateSlug: string) {
     city: string;
     city_slug: string;
     community_count: number;
-    avg_min: number;
-    avg_max: number;
+    avg_min: number | null;
+    avg_max: number | null;
   }>(
     `select city, city_slug,
             count(*)::int as community_count,
@@ -136,8 +145,8 @@ export async function getCitySummary(stateSlug: string, citySlug: string) {
     state_code: string;
     state_slug: string;
     community_count: number;
-    avg_min: number;
-    avg_max: number;
+    avg_min: number | null;
+    avg_max: number | null;
   }>(
     `select city, city_slug, state, state_code, state_slug,
             count(*)::int as community_count,
@@ -162,7 +171,7 @@ export async function careCostBreakdown(scope: { stateSlug?: string; citySlug?: 
     params.push(scope.citySlug);
     clauses.push(`city_slug = $${params.length}`);
   }
-  return sql<{ care_type: string; avg_min: number; avg_max: number; community_count: number }>(
+  return sql<{ care_type: string; avg_min: number | null; avg_max: number | null; community_count: number }>(
     `select care_type,
             round(avg(price_min))::int as avg_min,
             round(avg(price_max))::int as avg_max,

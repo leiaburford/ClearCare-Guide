@@ -48,8 +48,8 @@ export type Community = {
   zip: string;
   address: string;
   care_types: string[];
-  price_min: number;
-  price_max: number;
+  price_min: number | null;
+  price_max: number | null;
   room_types: string[];
   amenities: string[];
   phone: string;

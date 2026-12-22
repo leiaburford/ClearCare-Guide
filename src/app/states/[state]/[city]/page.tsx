@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CommunityCard } from "@/components/CommunityCard";
 import { JsonLd } from "@/components/JsonLd";
-import { formatMoney, plural } from "@/lib/format";
+import { formatPriceRange, plural } from "@/lib/format";
 import { careCostBreakdown, getCitySummary, listCommunities } from "@/lib/queries";
 import { itemListJsonLd } from "@/lib/seo";
 
@@ -18,7 +18,7 @@ export async function generateMetadata({
   if (!summary) return { title: "City not found" };
   return {
     title: `${summary.city}, ${summary.state_code} senior living`,
-    description: `Sample senior living, assisted living, and memory care communities in ${summary.city}, ${summary.state}, with average monthly price ranges.`,
+    description: `Senior living, assisted living, and memory care communities in ${summary.city}, ${summary.state}, with published monthly price ranges when available.`,
   };
 }
 
@@ -45,8 +45,7 @@ export default async function CityPage({
         {summary.city}, {summary.state_code} senior living
       </h1>
       <p className="mt-3 max-w-2xl text-slate-soft">
-        {plural(summary.community_count, "sample community", "sample communities")}. Average monthly range{" "}
-        {formatMoney(summary.avg_min)}–{formatMoney(summary.avg_max)}.
+        {plural(summary.community_count, "community", "communities")}. {formatPriceRange(summary.avg_min, summary.avg_max)}.
       </p>
       <section className="mt-8 rounded-2xl border border-line bg-paper p-5">
         <h2 className="font-serif text-2xl text-slate">Local average cost breakdown</h2>
@@ -54,9 +53,7 @@ export default async function CityPage({
           {costs.map((row) => (
             <div key={row.care_type} className="rounded-xl bg-ivory px-4 py-3">
               <p className="font-medium text-slate">{row.care_type}</p>
-              <p className="text-sm text-teal">
-                {formatMoney(row.avg_min)}–{formatMoney(row.avg_max)} / month
-              </p>
+              <p className="text-sm text-teal">{formatPriceRange(row.avg_min, row.avg_max)}</p>
             </div>
           ))}
         </div>

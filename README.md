@@ -1,6 +1,8 @@
 # ClearCare Guide
 
-ClearCare Guide is a commission-free directory for senior living, assisted living, memory care, independent living, and continuing care. Families can browse monthly price ranges and contact communities directly.
+ClearCare Guide is a commission-free directory for senior living, assisted living, memory care, independent living, and continuing care. Families can browse published monthly price ranges, or contact a community for a quote, and reach communities directly.
+
+Verified community inventory lives in `data/verified-listings.csv`.
 
 ## Local development
 

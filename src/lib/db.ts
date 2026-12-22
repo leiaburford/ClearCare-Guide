@@ -1,6 +1,7 @@
 import { readdir, readFile } from "node:fs/promises";
 import { PGlite } from "@electric-sql/pglite";
 import pg from "pg";
+import { replaceSampleListings } from "../../scripts/replace-sample-listings.mjs";
 
 const databaseUrl = process.env.DATABASE_URL?.trim() ?? "";
 const published = (process.env.CURSOR_APP_ID?.trim() ?? "") !== "";
@@ -41,6 +42,7 @@ async function startLocal(): Promise<PGlite> {
         await tx.query("insert into schema_migrations (name) values ($1)", [file]);
       });
     }
+    await replaceSampleListings((text: string, params: unknown[] = []) => db.query(text, params));
     return db;
   } catch (error) {
     await db.close().catch(() => undefined);

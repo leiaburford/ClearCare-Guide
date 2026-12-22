@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CommunityCard } from "@/components/CommunityCard";
 import { JsonLd } from "@/components/JsonLd";
-import { formatMoney, plural } from "@/lib/format";
+import { formatPriceRange, plural } from "@/lib/format";
 import { careCostBreakdown, getStateSummary, listCitiesForState, listCommunities } from "@/lib/queries";
 import { itemListJsonLd } from "@/lib/seo";
 
@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ state: st
   if (!summary) return { title: "State not found" };
   return {
     title: `${summary.state} senior living costs`,
-    description: `Compare sample senior living communities and average monthly price ranges in ${summary.state}.`,
+    description: `Compare senior living communities and published monthly price ranges in ${summary.state}.`,
   };
 }
 
@@ -36,8 +36,7 @@ export default async function StatePage({ params }: { params: Promise<{ state: s
       </p>
       <h1 className="mt-2 font-serif text-4xl text-slate">{summary.state} senior living</h1>
       <p className="mt-3 max-w-2xl text-slate-soft">
-        {plural(summary.community_count, "sample community", "sample communities")}. Average monthly range{" "}
-        {formatMoney(summary.avg_min)}–{formatMoney(summary.avg_max)}.
+        {plural(summary.community_count, "community", "communities")}. {formatPriceRange(summary.avg_min, summary.avg_max)}.
       </p>
 
       <section className="mt-8 rounded-2xl border border-line bg-paper p-5">
@@ -46,10 +45,8 @@ export default async function StatePage({ params }: { params: Promise<{ state: s
           {costs.map((row) => (
             <div key={row.care_type} className="rounded-xl bg-ivory px-4 py-3">
               <p className="font-medium text-slate">{row.care_type}</p>
-              <p className="text-sm text-teal">
-                {formatMoney(row.avg_min)}–{formatMoney(row.avg_max)} / month
-              </p>
-              <p className="text-xs text-slate-soft">{row.community_count} sample listings</p>
+              <p className="text-sm text-teal">{formatPriceRange(row.avg_min, row.avg_max)}</p>
+              <p className="text-xs text-slate-soft">{plural(row.community_count, "listing")}</p>
             </div>
           ))}
         </div>
@@ -66,7 +63,7 @@ export default async function StatePage({ params }: { params: Promise<{ state: s
             >
               <p className="font-medium text-slate">{city.city}</p>
               <p className="mt-1 text-sm text-slate-soft">
-                {plural(city.community_count, "listing")} · {formatMoney(city.avg_min)}–{formatMoney(city.avg_max)}
+                {plural(city.community_count, "listing")} · {formatPriceRange(city.avg_min, city.avg_max)}
               </p>
             </Link>
           ))}
