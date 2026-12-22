@@ -1,0 +1,33 @@
+import Link from "next/link";
+
+export function Footer() {
+  return (
+    <footer className="mt-auto border-t border-line bg-paper">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-3">
+        <div>
+          <p className="font-serif text-lg text-slate">ClearCare Guide</p>
+          <p className="mt-2 text-sm leading-6 text-slate-soft">
+            A faceless, commission-free directory for families comparing senior living, assisted living,
+            memory care, and independent living. Contact communities directly.
+          </p>
+        </div>
+        <div className="text-sm text-slate-soft">
+          <p className="font-medium text-slate">Explore</p>
+          <div className="mt-3 flex flex-col gap-2">
+            <Link href="/directory">Full directory</Link>
+            <Link href="/for-communities">Claim a listing</Link>
+            <Link href="/about">How ClearCare works</Link>
+            <Link href="/privacy">Privacy</Link>
+          </div>
+        </div>
+        <div className="text-sm text-slate-soft">
+          <p className="font-medium text-slate">Sample data notice</p>
+          <p className="mt-3 leading-6">
+            Current community records are clearly labeled samples with illustrative monthly ranges.
+            Confirm pricing, availability, and care details with each community.
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}
