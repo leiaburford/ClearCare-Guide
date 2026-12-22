@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+:root {
+  --ivory: #f6f1e7;
+  --paper: #fffdf8;
+  --slate: #24343c;
+  --slate-soft: #4d616b;
+  --teal: #2b6d6a;
+  --teal-dark: #1e4f4d;
+  --line: #e3d9c8;
+  --gold: #b08948;
+}
+
+@theme inline {
+  --color-ivory: var(--ivory);
+  --color-paper: var(--paper);
+  --color-slate: var(--slate);
+  --color-slate-soft: var(--slate-soft);
+  --color-teal: var(--teal);
+  --color-teal-dark: var(--teal-dark);
+  --color-line: var(--line);
+  --color-gold: var(--gold);
+  --font-sans: var(--font-source-sans);
+  --font-serif: var(--font-source-serif);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--ivory);
+  color: var(--slate);
+  font-family: var(--font-source-sans), "Segoe UI", sans-serif;
+}
+
+h1,
+h2,
+h3,
+.font-serif {
+  font-family: var(--font-source-serif), Georgia, serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
