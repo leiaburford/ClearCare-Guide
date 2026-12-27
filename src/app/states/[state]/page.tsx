@@ -5,6 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { formatPriceRange, plural } from "@/lib/format";
 import { careCostBreakdown, getStateSummary, listCitiesForState, listCommunities } from "@/lib/queries";
 import { itemListJsonLd } from "@/lib/seo";
+import { getSiteUrl } from "@/lib/site-url";
 
 export const dynamic = "force-dynamic";
 
@@ -22,15 +23,16 @@ export default async function StatePage({ params }: { params: Promise<{ state: s
   const { state } = await params;
   const summary = await getStateSummary(state);
   if (!summary) notFound();
-  const [cities, communities, costs] = await Promise.all([
+  const [cities, communities, costs, siteUrl] = await Promise.all([
     listCitiesForState(state),
     listCommunities({ state }),
     careCostBreakdown({ stateSlug: state }),
+    getSiteUrl(),
   ]);
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-10">
-      <JsonLd data={itemListJsonLd(`${summary.state} senior living`, communities)} />
+      <JsonLd data={itemListJsonLd(`${summary.state} senior living`, communities, siteUrl)} />
       <p className="text-sm text-teal">
         <Link href="/directory">Directory</Link> / {summary.state}
       </p>

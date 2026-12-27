@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { notifyLead } from "@/lib/lead-notify";
 import { countRecentLeads, getCommunityBySlug, insertLead } from "@/lib/queries";
 import { clip, isEmail, isTrustedBrowserRequest } from "@/lib/request";
 
@@ -34,6 +35,17 @@ export async function POST(request: Request) {
 
   const id = await insertLead({
     communityId: community.id,
+    communitySlug: community.slug,
+    communityName: community.name,
+    fullName,
+    email,
+    phone,
+    preferredDate,
+    message,
+  });
+
+  await notifyLead({
+    id,
     communitySlug: community.slug,
     communityName: community.name,
     fullName,

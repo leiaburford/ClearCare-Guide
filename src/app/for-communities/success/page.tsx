@@ -27,7 +27,10 @@ export default async function SuccessPage({
     if (stripe && order?.mode === "stripe" && order.stripe_session_id && order.status !== "paid") {
       const session = await stripe.checkout.sessions.retrieve(order.stripe_session_id);
       if (session.payment_status === "paid") {
-        await completePaidOrder(orderId);
+        await completePaidOrder(orderId, {
+          subscriptionId: typeof session.subscription === "string" ? session.subscription : session.subscription?.id,
+          customerId: typeof session.customer === "string" ? session.customer : session.customer?.id,
+        });
         paid = true;
       }
     } else if (order?.mode === "stripe" && order.status === "paid") {

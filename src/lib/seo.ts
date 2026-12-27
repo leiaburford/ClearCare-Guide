@@ -1,12 +1,12 @@
 import type { Community } from "@/lib/types";
 import { formatPriceRange } from "@/lib/format";
 
-export function organizationJsonLd() {
+export function organizationJsonLd(siteUrl: string) {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "ClearCare Guide",
-    url: "https://clearcareguide.com",
+    url: siteUrl,
     description:
       "A commission-free directory of senior living, assisted living, memory care, and independent living communities with transparent monthly price ranges.",
   };
@@ -42,10 +42,7 @@ export function communityJsonLd(community: Community) {
   };
 }
 
-export function itemListJsonLd(
-  name: string,
-  communities: Community[],
-) {
+export function itemListJsonLd(name: string, communities: Community[], siteUrl?: string) {
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -54,7 +51,7 @@ export function itemListJsonLd(
     itemListElement: communities.map((community, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      url: `/communities/${community.slug}`,
+      url: siteUrl ? `${siteUrl}/communities/${community.slug}` : `/communities/${community.slug}`,
       name: community.name,
     })),
   };

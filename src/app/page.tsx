@@ -5,20 +5,22 @@ import { SearchForm } from "@/components/SearchForm";
 import { formatPriceRange, plural } from "@/lib/format";
 import { careCostBreakdown, getFeaturedCommunities, listStates } from "@/lib/queries";
 import { organizationJsonLd } from "@/lib/seo";
+import { getSiteUrl } from "@/lib/site-url";
 import { CARE_TYPES } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [featured, states, costs] = await Promise.all([
+  const [featured, states, costs, siteUrl] = await Promise.all([
     getFeaturedCommunities(6),
     listStates(),
     careCostBreakdown(),
+    getSiteUrl(),
   ]);
 
   return (
     <main>
-      <JsonLd data={organizationJsonLd()} />
+      <JsonLd data={organizationJsonLd(siteUrl)} />
       <section className="border-b border-line bg-paper">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
           <div>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 const sourceSans = Source_Sans_3({
@@ -14,14 +15,19 @@ const sourceSerif = Source_Serif_4({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: {
-    default: "ClearCare Guide | Commission-free senior living directory",
-    template: "%s | ClearCare Guide",
-  },
-  description:
-    "Browse senior living, assisted living, memory care, and independent living communities with transparent monthly price ranges. Contact communities directly.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const siteUrl = await getSiteUrl();
+  return {
+    metadataBase: new URL(siteUrl),
+    alternates: { canonical: "/" },
+    title: {
+      default: "ClearCare Guide | Commission-free senior living directory",
+      template: "%s | ClearCare Guide",
+    },
+    description:
+      "Browse senior living, assisted living, memory care, and independent living communities with transparent monthly price ranges. Contact communities directly.",
+  };
+}
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
