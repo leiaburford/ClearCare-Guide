@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 const links = [
@@ -12,9 +13,13 @@ export function Header() {
     <header className="border-b border-line bg-paper/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">
         <Link href="/" className="flex min-w-0 items-center gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-teal text-sm font-semibold text-white">
-            CG
-          </span>
+          <Image
+            src="/icon-192.png"
+            alt=""
+            width={40}
+            height={40}
+            className="h-10 w-10 shrink-0 rounded-full"
+          />
           <span className="min-w-0">
             <span className="block font-serif text-xl leading-none text-slate">ClearCare Guide</span>
             <span className="text-xs tracking-wide text-slate-soft">Commission-free senior living directory</span>

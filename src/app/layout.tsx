@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -26,8 +26,13 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     description:
       "Browse senior living, assisted living, memory care, and independent living communities with transparent monthly price ranges. Contact communities directly.",
+    applicationName: "ClearCare Guide",
   };
 }
+
+export const viewport: Viewport = {
+  themeColor: "#2b6d6a",
+};
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

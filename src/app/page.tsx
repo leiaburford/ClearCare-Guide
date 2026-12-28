@@ -4,7 +4,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { SearchForm } from "@/components/SearchForm";
 import { formatPriceRange, plural } from "@/lib/format";
 import { careCostBreakdown, getFeaturedCommunities, listStates } from "@/lib/queries";
-import { organizationJsonLd } from "@/lib/seo";
+import { homepageJsonLd } from "@/lib/brand";
 import { getSiteUrl } from "@/lib/site-url";
 import { CARE_TYPES } from "@/lib/types";
 
@@ -20,7 +20,7 @@ export default async function HomePage() {
 
   return (
     <main>
-      <JsonLd data={organizationJsonLd(siteUrl)} />
+      <JsonLd data={homepageJsonLd(siteUrl)} />
       <section className="border-b border-line bg-paper">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
           <div>
