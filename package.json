@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build && node scripts/migrate.mjs",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test src/lib/seo.test.ts"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.4",

@@ -21,7 +21,7 @@ export async function Footer() {
           <div className="mt-3 flex flex-col gap-2">
             <Link href="/directory">Full directory</Link>
             <Link href="/for-communities">Claim a listing</Link>
-            <Link href="/about">How ClearCare works</Link>
+            <Link href="/about">About</Link>
             <Link href="/privacy">Privacy</Link>
           </div>
         </div>

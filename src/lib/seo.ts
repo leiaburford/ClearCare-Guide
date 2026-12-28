@@ -1,16 +1,15 @@
 import type { Community } from "@/lib/types";
 import { formatPriceRange } from "@/lib/format";
 
-export function organizationJsonLd(siteUrl: string) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "ClearCare Guide",
-    url: siteUrl,
-    description:
-      "A commission-free directory of senior living, assisted living, memory care, and independent living communities with transparent monthly price ranges.",
-  };
-}
+export {
+  BRAND_ICON_PATH,
+  brandLogoUrl,
+  homepageJsonLd,
+  organizationId,
+  organizationJsonLd,
+  websiteId,
+  websiteJsonLd,
+} from "@/lib/brand";
 
 export function communityJsonLd(community: Community) {
   return {
