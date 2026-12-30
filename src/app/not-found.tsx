@@ -1,5 +1,10 @@
 import Link from "next/link";
 
+export const metadata = {
+  title: "Page not found",
+  description: "That listing or location is not in the current ClearCare Guide directory.",
+};
+
 export default function NotFound() {
   return (
     <main className="mx-auto max-w-xl px-4 py-16">

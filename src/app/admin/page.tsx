@@ -6,7 +6,9 @@ export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Admin",
+  description: "ClearCare Guide listing administration.",
   robots: { index: false, follow: false },
+  alternates: { canonical: "/admin" },
 };
 
 export default async function AdminPage() {

@@ -11,6 +11,7 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Senior living directory",
   description: "Filter senior living communities by state, city, care type, budget, and verified status.",
+  alternates: { canonical: "/directory" },
 };
 
 function first(value: string | string[] | undefined): string {

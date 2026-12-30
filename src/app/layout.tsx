@@ -19,7 +19,6 @@ export async function generateMetadata(): Promise<Metadata> {
   const siteUrl = await getSiteUrl();
   return {
     metadataBase: new URL(siteUrl),
-    alternates: { canonical: "/" },
     title: {
       default: "ClearCare Guide | Commission-free senior living directory",
       template: "%s | ClearCare Guide",

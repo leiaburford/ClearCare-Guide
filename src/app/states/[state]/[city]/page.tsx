@@ -5,6 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { formatPriceRange, plural } from "@/lib/format";
 import { careCostBreakdown, getCitySummary, listCommunities } from "@/lib/queries";
 import { itemListJsonLd } from "@/lib/seo";
+import { citySeo, pageMetadata } from "@/lib/page-seo";
 import { getSiteUrl } from "@/lib/site-url";
 
 export const dynamic = "force-dynamic";
@@ -16,11 +17,8 @@ export async function generateMetadata({
 }) {
   const { state, city } = await params;
   const summary = await getCitySummary(state, city);
-  if (!summary) return { title: "City not found" };
-  return {
-    title: `${summary.city}, ${summary.state_code} senior living`,
-    description: `Senior living, assisted living, and memory care communities in ${summary.city}, ${summary.state}, with published monthly price ranges when available.`,
-  };
+  if (!summary) return { title: { absolute: "City not found | ClearCare Guide" } };
+  return pageMetadata(`/states/${state}/${city}`, citySeo(summary));
 }
 
 export default async function CityPage({

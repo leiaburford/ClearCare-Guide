@@ -4,6 +4,7 @@ import { InquiryForm } from "@/components/InquiryForm";
 import { JsonLd } from "@/components/JsonLd";
 import { formatMoney, formatPriceRange, isSafeHttpUrl } from "@/lib/format";
 import { getCommunityBySlug } from "@/lib/queries";
+import { communitySeo, pageMetadata } from "@/lib/page-seo";
 import { communityJsonLd } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -11,11 +12,8 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const community = await getCommunityBySlug(slug);
-  if (!community) return { title: "Community not found" };
-  return {
-    title: `${community.name} in ${community.city}, ${community.state_code}`,
-    description: `${community.name} in ${community.city}, ${community.state_code}. ${formatPriceRange(community.price_min, community.price_max)}.`,
-  };
+  if (!community) return { title: { absolute: "Community not found | ClearCare Guide" } };
+  return pageMetadata(`/communities/${community.slug}`, communitySeo(community));
 }
 
 export default async function CommunityPage({ params }: { params: Promise<{ slug: string }> }) {

@@ -1,5 +1,7 @@
 export const metadata = {
   title: "Privacy",
+  description: "How ClearCare Guide handles tour inquiries, listing checkout details, and community contact information.",
+  alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {
