@@ -6,6 +6,13 @@ import { CHECKOUT_COOKIE, checkoutTokenMatches, parseCheckoutCookie } from "@/li
 
 export const dynamic = "force-dynamic";
 
+export const metadata = {
+  title: "Preview listing checkout",
+  description: "Preview checkout for a ClearCare Guide community listing upgrade.",
+  alternates: { canonical: "/for-communities/preview" },
+  robots: { index: false, follow: false },
+};
+
 export default async function PreviewCheckoutPage({
   searchParams,
 }: {

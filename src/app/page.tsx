@@ -10,6 +10,10 @@ import { CARE_TYPES } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
+export const metadata = {
+  alternates: { canonical: "/" },
+};
+
 export default async function HomePage() {
   const [featured, states, costs, siteUrl] = await Promise.all([
     getFeaturedCommunities(6),

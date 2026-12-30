@@ -2,6 +2,7 @@ export const metadata = {
   title: "About",
   description:
     "ClearCare Guide is an independent senior-living community directory for families comparing care options and monthly price ranges.",
+  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {

@@ -1,13 +1,11 @@
 import { CheckoutForm } from "@/components/CheckoutForm";
 import { stripeConfigured } from "@/lib/billing";
+import { PAGE_SEO_OVERRIDES, pageMetadata } from "@/lib/page-seo";
 import { TIER_PLANS, type PaidTier } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = {
-  title: "For communities",
-  description: "Claim a ClearCare Guide listing with Verified, Featured, or Exclusive City Sponsor plans.",
-};
+export const metadata = pageMetadata("/for-communities", PAGE_SEO_OVERRIDES["/for-communities"]);
 
 export default async function ForCommunitiesPage({
   searchParams,

@@ -7,6 +7,8 @@ export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Listing upgrade received",
+  description: "Confirmation that a ClearCare Guide listing upgrade request was received.",
+  alternates: { canonical: "/for-communities/success" },
 };
 
 export default async function SuccessPage({
