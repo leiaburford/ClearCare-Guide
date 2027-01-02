@@ -7,6 +7,8 @@ import { careCostBreakdown, getFeaturedCommunities, listStates } from "@/lib/que
 import { homepageJsonLd } from "@/lib/brand";
 import { getSiteUrl } from "@/lib/site-url";
 import { CARE_TYPES } from "@/lib/types";
+import { contextualLinks } from "@/lib/ranking-content";
+import { ContextualLinks } from "@/components/ContextualLinks";
 
 export const dynamic = "force-dynamic";
 
@@ -39,6 +41,10 @@ export default async function HomePage() {
             <div className="mt-6">
               <SearchForm />
             </div>
+            <ContextualLinks
+              links={contextualLinks("/")}
+              intro="Families comparing local options can start with"
+            />
           </div>
           <aside className="rounded-3xl border border-line bg-ivory p-6">
             <p className="font-serif text-2xl text-slate">Why families use this directory</p>
