@@ -69,7 +69,7 @@ describe("template metadata", () => {
       city: "Sarasota",
       state_code: "FL",
     } as Community;
-    assert.equal(communitySeo(community).title, "Aravilla Sarasota Memory Care, FL | ClearCare Guide");
+    assert.equal(communitySeo(community).title, "Aravilla Sarasota: Assisted Living & Memory Care Guide");
   });
 
   it("shortens long community titles and descriptions", () => {

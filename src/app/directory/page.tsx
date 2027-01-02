@@ -5,6 +5,8 @@ import { itemListJsonLd } from "@/lib/seo";
 import { plural } from "@/lib/format";
 import { getSiteUrl } from "@/lib/site-url";
 import { CARE_TYPES } from "@/lib/types";
+import { contextualLinks } from "@/lib/ranking-content";
+import { ContextualLinks } from "@/components/ContextualLinks";
 
 export const dynamic = "force-dynamic";
 
@@ -54,6 +56,7 @@ export default async function DirectoryPage({
         Filter verified communities by location, care type, monthly budget, and verified status. Contact
         communities directly from each listing.
       </p>
+      <ContextualLinks links={contextualLinks("/directory")} intro="Browse" />
 
       <form method="get" className="mt-6 grid gap-3 rounded-2xl border border-line bg-paper p-4 md:grid-cols-3">
         <label className="text-sm">

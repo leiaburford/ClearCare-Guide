@@ -5,6 +5,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { formatMoney, formatPriceRange, isSafeHttpUrl } from "@/lib/format";
 import { getCommunityBySlug } from "@/lib/queries";
 import { communitySeo, pageMetadata } from "@/lib/page-seo";
+import { contextualLinks, faqJsonLd, rankingH1, rankingSection } from "@/lib/ranking-content";
+import { ContextualLinks } from "@/components/ContextualLinks";
+import { RankingGuide } from "@/components/RankingGuide";
 import { communityJsonLd } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -24,10 +27,13 @@ export default async function CommunityPage({ params }: { params: Promise<{ slug
   const hasPublishedPrice = community.price_min != null || community.price_max != null;
   const showRange =
     community.price_min != null && community.price_max != null && community.price_max !== community.price_min;
+  const path = `/communities/${community.slug}`;
+  const section = rankingSection(path);
 
   return (
     <main className="mx-auto grid max-w-6xl gap-8 px-4 py-10 lg:grid-cols-[1.3fr_0.7fr]">
       <JsonLd data={communityJsonLd(community)} />
+      {section ? <JsonLd data={faqJsonLd(section.faq)} /> : null}
       <article>
         <p className="text-sm text-teal">
           <Link href={`/states/${community.state_slug}`}>{community.state}</Link>
@@ -39,7 +45,7 @@ export default async function CommunityPage({ params }: { params: Promise<{ slug
           {community.featured ? <span className="rounded-full bg-gold/15 px-2 py-1 text-gold">Featured</span> : null}
           {community.sponsor ? <span className="rounded-full bg-teal px-2 py-1 text-white">City sponsor</span> : null}
         </div>
-        <h1 className="mt-3 font-serif text-4xl text-slate">{community.name}</h1>
+        <h1 className="mt-3 font-serif text-4xl text-slate">{rankingH1(path, community.name)}</h1>
         <p className="mt-2 text-slate-soft">
           {community.address}, {community.city}, {community.state_code} {community.zip}
         </p>
@@ -114,6 +120,8 @@ export default async function CommunityPage({ params }: { params: Promise<{ slug
             </p>
           ) : null}
         </section>
+        {section ? <RankingGuide section={section} /> : null}
+        <ContextualLinks links={contextualLinks(path)} />
       </article>
       <aside>
         <InquiryForm communitySlug={community.slug} communityName={community.name} />

@@ -6,6 +6,9 @@ import { formatPriceRange, plural } from "@/lib/format";
 import { careCostBreakdown, getStateSummary, listCitiesForState, listCommunities } from "@/lib/queries";
 import { itemListJsonLd } from "@/lib/seo";
 import { mainCityName, pageMetadata, stateSeo } from "@/lib/page-seo";
+import { contextualLinks, faqJsonLd, rankingH1, rankingSection } from "@/lib/ranking-content";
+import { ContextualLinks } from "@/components/ContextualLinks";
+import { RankingGuide } from "@/components/RankingGuide";
 import { getSiteUrl } from "@/lib/site-url";
 
 export const dynamic = "force-dynamic";
@@ -28,17 +31,22 @@ export default async function StatePage({ params }: { params: Promise<{ state: s
     careCostBreakdown({ stateSlug: state }),
     getSiteUrl(),
   ]);
+  const path = `/states/${state}`;
+  const section = rankingSection(path);
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-10">
       <JsonLd data={itemListJsonLd(`${summary.state} senior living`, communities, siteUrl)} />
+      {section ? <JsonLd data={faqJsonLd(section.faq)} /> : null}
       <p className="text-sm text-teal">
         <Link href="/directory">Directory</Link> / {summary.state}
       </p>
-      <h1 className="mt-2 font-serif text-4xl text-slate">{summary.state} senior living</h1>
+      <h1 className="mt-2 font-serif text-4xl text-slate">{rankingH1(path, `${summary.state} senior living`)}</h1>
       <p className="mt-3 max-w-2xl text-slate-soft">
         {plural(summary.community_count, "community", "communities")}. {formatPriceRange(summary.avg_min, summary.avg_max)}.
       </p>
+      <ContextualLinks links={contextualLinks(path)} />
+      {section ? <RankingGuide section={section} /> : null}
 
       <section className="mt-8 rounded-2xl border border-line bg-paper p-5">
         <h2 className="font-serif text-2xl text-slate">Average cost breakdown</h2>

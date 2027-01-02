@@ -17,24 +17,24 @@ export const PAGE_SEO_OVERRIDES: Record<string, PageSeo> = {
       "Compare assisted living costs in Colorado, with communities in Denver and across the state. Review monthly prices and ask about availability online.",
   },
   "/states/arizona": {
-    title: "Cost of Assisted Living in Arizona | ClearCare Guide",
+    title: "Cost of Assisted Living in Arizona: Fees to Compare",
     description:
-      "Compare the cost of assisted living in Arizona, including communities in Scottsdale and across the state. Review monthly prices and ask about availability.",
+      "Understand the cost of assisted living in Arizona, including base rates, care fees, and deposits. Compare listed communities and request current quotes.",
   },
   "/states/north-carolina": {
-    title: "Senior Living Cost in North Carolina | ClearCare Guide",
+    title: "Senior Living Costs in North Carolina: Compare Fees",
     description:
-      "Compare senior living costs in North Carolina, including Raleigh and Charlotte. Review monthly prices and care options, then ask about availability.",
+      "Compare senior living costs in North Carolina, including Charlotte and Raleigh. Learn how care levels affect monthly fees and request current prices.",
   },
   "/communities/aravilla-sarasota": {
-    title: "Aravilla Sarasota Memory Care, FL | ClearCare Guide",
+    title: "Aravilla Sarasota: Assisted Living & Memory Care Guide",
     description:
-      "Explore Aravilla Sarasota memory care and assisted living services in Sarasota, FL. Review community details and ask about pricing and availability.",
+      "Aravilla Sarasota offers assisted living and memory care in Sarasota, FL. See questions to ask on a tour, check records, and request current pricing.",
   },
   "/states/colorado/denver": {
-    title: "Senior Living in Denver, CO | ClearCare Guide",
+    title: "Assisted Living in Denver, CO | Compare Care & Prices",
     description:
-      "Explore senior living in Denver, CO, including assisted living and memory care communities. Compare monthly prices and ask about tours and availability.",
+      "Compare assisted living in Denver, CO and other senior living options. Learn what to check on tours and in contracts, then ask about availability.",
   },
   "/communities/brookdale-green-hills-cumberland": {
     title: "Brookdale Green Hills Cumberland, Nashville, TN",
@@ -52,14 +52,14 @@ export const PAGE_SEO_OVERRIDES: Record<string, PageSeo> = {
       "Explore Cadence North Raleigh for assisted living and memory care in Raleigh, NC. Review community amenities and ask about pricing and availability online.",
   },
   "/states/florida/sarasota": {
-    title: "Memory Care in Sarasota, FL | ClearCare Guide",
+    title: "Memory Care Facilities in Sarasota, Florida | ClearCare",
     description:
-      "Explore memory care in Sarasota, FL, along with assisted living and other senior living communities. Compare monthly prices and ask about availability.",
+      "Comparing memory care facilities in Sarasota, Florida? Use these tour questions on safety, staffing, and hurricane plans, then check availability.",
   },
   "/communities/81-oaks-senior-living": {
-    title: "81 Oaks Senior Living in Sarasota, FL | ClearCare Guide",
+    title: "81 Oaks Senior Living in Sarasota, FL | Care Options",
     description:
-      "Learn about 81 Oaks Senior Living in Sarasota, FL, offering independent living, assisted living, and memory care. Request pricing and availability online.",
+      "81 Oaks Senior Living in Sarasota, FL offers independent living, assisted living, and memory care. See tour questions and request current pricing.",
   },
   "/communities/arden-courts-at-tampa": {
     title: "Arden Courts at Tampa, FL: Memory Care | ClearCare Guide",
